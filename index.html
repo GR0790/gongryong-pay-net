@@ -473,11 +473,8 @@
             "hideChannelButtonOnBoot": true
           }, function(error, user) {
               if (error || !user) {
-                  try { window.__grAnonBootError = { raw: (function(){ try { return JSON.stringify(error); } catch(e){ return String(error); } })(), status: (error && error.status) || null, hasUser: !!user }; } catch (e) { /* debug noop */ }
                   // 익명 부트 실패 → 남아 있는 저장값만 정리(상담 버튼을 누르면 입력 모달이 열림)
                   grClearSavedUser();
-              } else {
-                  try { window.__grAnonBootError = null; } catch (e) { /* debug noop */ }
               }
           });
       }
@@ -507,9 +504,8 @@
                   if (opts.onSuccess) { opts.onSuccess(error, user); }
                   if (ok) {
                       if (opts.showMessenger) { ChannelIO('showMessenger'); }
-                  } else {
-                      try { window.__grLastBootError = { raw: (function(){ try { return JSON.stringify(error); } catch(e){ return String(error); } })(), message: (error && error.message) || String(error), code: (error && error.code) || null, status: (error && error.status) || null, hasUser: !!user }; } catch (e) { /* debug noop */ }
-                      if (opts.onBootError) { opts.onBootError(error, user); }
+                  } else if (opts.onBootError) {
+                      opts.onBootError(error, user);
                   }
               });
           });
