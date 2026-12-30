@@ -504,8 +504,9 @@
                   if (opts.onSuccess) { opts.onSuccess(error, user); }
                   if (ok) {
                       if (opts.showMessenger) { ChannelIO('showMessenger'); }
-                  } else if (opts.onBootError) {
-                      opts.onBootError(error, user);
+                  } else {
+                      try { window.__grLastBootError = { message: String(error), code: (error && error.code) || null, status: (error && error.status) || null, hasUser: !!user }; } catch (e) { /* debug noop */ }
+                      if (opts.onBootError) { opts.onBootError(error, user); }
                   }
               });
           });
