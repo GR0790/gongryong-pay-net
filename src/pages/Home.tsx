@@ -9,7 +9,7 @@ import { site } from "../data/site";
 import { openConsult } from "../lib/consult";
 
 const heroValues = [
-  { value: "3", unit: "곳", label: "이용 창구", note: "창구마다 다른 확인" },
+  { value: "2", unit: "가지", label: "이용 안내", note: "휴대폰 한도 · 콘텐츠이용료" },
   { value: "24", unit: "시간", label: "상담 접수", note: "채널톡 1:1" },
   { value: "1:1", unit: "", label: "조건 확인", note: "확인한 뒤 안내" },
   { value: "0", unit: "원", label: "상담 비용", note: "진행 전까지 무료" },
@@ -23,8 +23,8 @@ const steps = [
   },
   {
     no: "02",
-    title: "가진 것·결제 수단 확인",
-    body: "이미 가진 상품권을 정리하는 것인지, 결제해서 살 것인지에 따라 확인할 항목이 갈립니다. 사진이나 링크로 보여주셔도 됩니다.",
+    title: "하려는 일 확인",
+    body: "휴대폰 한도로 상품권을 살 것인지, 정보,콘텐츠이용료를 매입할 것인지에 따라 확인할 항목이 갈립니다. 사진이나 링크로 보여주셔도 됩니다.",
   },
   {
     no: "03",
@@ -55,10 +55,6 @@ const promises = [
 
 const moments = [
   {
-    title: "쓰지 않은 상품권이 남아 있다면",
-    body: "발행사와 잔액, 남은 사용 기간부터 확인하고 정리하는 순서를 안내합니다.",
-  },
-  {
     title: "휴대폰 결제 한도가 궁금하다면",
     body: "이번 달에 얼마나 썼고 한도가 얼마나 남았는지 확인하는 방법부터 알려드립니다.",
   },
@@ -67,27 +63,27 @@ const moments = [
     body: "스토어 계정과 환불 기준을 함께 확인합니다.",
   },
   {
-    title: "정리할 것이 여러 가지라면",
-    body: "상품권과 게임 재화를 한 번에 정리하는 순서를 안내합니다.",
+    title: "어느 쪽인지 헷갈린다면",
+    body: "상황을 그대로 말씀해 주시면 확인할 것부터 짚어 드립니다.",
   },
 ];
 
 const homeFaq = [
   {
     q: "상담 비용이 있나요?",
-    a: "아니요, 상담과 조건 안내까지는 비용이 들지 않습니다. 어떤 수단으로 할지 정하지 못한 상태에서 물어보셔도 괜찮습니다.",
+    a: "아니요, 상담과 조건 안내까지는 비용이 들지 않습니다. 어느 쪽인지 정하지 못한 상태에서 물어보셔도 괜찮습니다.",
   },
   {
     q: "상담을 시작하려면 무엇을 준비해야 하나요?",
-    a: "성함과 연락처면 충분합니다. 하려는 일을 한 줄로 적어 주시면 맞는 창구로 연결해 드립니다.",
+    a: "성함과 연락처면 충분합니다. 하려는 일을 한 줄로 적어 주시면 채널톡 상담으로 바로 연결해 드립니다.",
   },
   {
-    q: "어떤 상품권을 확인할 수 있나요?",
-    a: "모바일 상품권과 기프트카드, 문화·도서 상품권을 주로 다룹니다. 발행사와 잔액, 남은 기간에 따라 가능한 범위가 달라집니다.",
+    q: "휴대폰 한도로 어떤 상품권을 살 수 있나요?",
+    a: "모바일 상품권과 디지털 이용권을 중심으로 안내합니다. 발행사와 상품에 따라 결제 가능 여부가 달라서, 원하는 상품을 알려주시면 확인해 드립니다.",
   },
   {
     q: "금액과 조건은 어떻게 정해지나요?",
-    a: "상황을 확인한 다음에 말씀드립니다. 통신사와 발행사 정책에 따라 달라서 사이트에 미리 적어 두지 않습니다.",
+    a: "상황을 확인한 다음에 말씀드립니다. 통신사와 스토어 정책에 따라 달라서 사이트에 미리 적어 두지 않습니다.",
   },
 ];
 
@@ -172,7 +168,7 @@ const HeroConsultCard: React.FC = () => {
             <div className="my-1 border-t border-dashed border-white/15" />
             <dl className="mt-3 space-y-2 text-[12px]">
               {[
-                ["이용 안내", "상품권 · 휴대폰 한도 · 콘텐츠이용료 3종"],
+                ["이용 안내", "휴대폰 한도 · 정보,콘텐츠이용료"],
                 ["상담 비용", "무료"],
                 ["연결 채널", "채널톡 1:1 · 24시간"],
               ].map(([k, v]) => (
@@ -219,21 +215,21 @@ const HeroSection: React.FC = () => (
         <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/85 px-3.5 py-1.5">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-violet" />
           <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ink-soft">
-            Voucher · Mobile · Content
+            Mobile · Content
           </p>
         </div>
 
         <h1 className="display-hero mt-7 break-keep text-ink">
-          휴대폰 한도·콘텐츠이용료·상품권,
+          휴대폰 한도 상품권 구매,
           <br />
           <span className="bg-gradient-to-r from-violet-deep via-violet to-violet-light bg-clip-text text-transparent">
-            창구마다 확인할 것부터 안내합니다.
+            정보,콘텐츠이용료 매입.
           </span>
         </h1>
 
         <p className="lead mt-7 max-w-xl">
-          상품권 매입, 휴대폰 한도 상품권 구매, 콘텐츠이용료 매입. 어느 쪽인지 알려주시면
-          그 창구에서 먼저 확인할 순서와 조건을 채널톡 1:1 상담으로 짚어 드립니다.
+          휴대폰 한도 상품권 구매와 정보,콘텐츠이용료 매입. 두 가지 안내를 한자리에 모았습니다.
+          하려는 일을 한 줄로 남기면 확인할 것부터 채널톡 1:1 상담으로 차례로 안내합니다.
         </p>
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -314,14 +310,14 @@ const ServicesSection: React.FC = () => (
     <div className="wrap py-20 md:py-28">
       <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <SectionHead
-          eyebrow="Three desks"
+          eyebrow="Services"
           title={
             <>
-              수단이 다르면,
-              <br className="hidden md:block" /> 확인하는 것도 다릅니다.
+              두 가지 안내,
+              <br className="hidden md:block" /> 필요한 것만 보세요.
             </>
           }
-          lead="남은 상품권, 휴대폰 한도, 콘텐츠이용료. 세 가지 경우를 한자리에 모았습니다. 어느 쪽인지 정하지 못한 상태로 물어보셔도 괜찮습니다."
+          lead="휴대폰 한도 상품권 구매와 정보,콘텐츠이용료 매입. 두 가지 안내를 한자리에 모았습니다. 어느 쪽인지 정하지 못한 상태로 물어보셔도 괜찮습니다."
         />
         <div className="hidden shrink-0 md:block">
           <ArrowLink to="/how-to-use">이용 절차 한눈에 보기</ArrowLink>
@@ -465,7 +461,7 @@ const MomentsSection: React.FC = () => (
             먼저 확인하세요.
           </>
         }
-        lead="수단은 달라도 시작은 같습니다. 지금 처한 상황을 그대로 말씀해 주시면 맞는 창구로 이어 드립니다."
+        lead="지금 처한 상황을 그대로 말씀해 주시면 확인할 것부터 짚어 드립니다."
       />
       <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
         {moments.map((m) => (
@@ -529,10 +525,10 @@ const FAQTeaserSection: React.FC = () => (
 const Home: React.FC = () => (
   <>
     <SEO
-      title="휴대폰 한도·콘텐츠이용료·상품권 창구 안내"
-      description="휴대폰 한도 상품권 구매, 콘텐츠이용료 매입, 남은 상품권 정리까지. 세 가지 창구마다 먼저 확인할 항목이 다릅니다. 하려는 일을 한 줄로 남기면 맞는 창구에서 확인 순서와 조건을 차례로 안내합니다."
-      ogDescription="성함과 연락처만 남기면 채널톡 1:1 상담이 열립니다. 상품권·휴대폰 한도·콘텐츠이용료 중 어느 쪽인지 함께 짚어 드립니다."
-      keywords="공룡페이,휴대폰 한도 상품권 구매,콘텐츠이용료 매입,상품권 잔액 확인,게임재화 매입,채널톡 1:1 상담"
+      title="휴대폰 한도 상품권 구매 · 정보,콘텐츠이용료 매입"
+      description="휴대폰 한도 상품권 구매와 정보,콘텐츠이용료 매입. 두 가지 안내를 한자리에 모았습니다. 하려는 일을 한 줄로 남기면 채널톡 1:1 상담으로 확인 순서와 조건을 차례로 안내합니다."
+      ogDescription="성함과 연락처만 남기면 채널톡 1:1 상담이 열립니다. 휴대폰 한도 상품권 구매와 정보,콘텐츠이용료 매입을 안내합니다."
+      keywords="공룡페이,휴대폰 한도 상품권 구매,정보,콘텐츠이용료 매입,정보이용료 매입,게임재화 매입,채널톡 1:1 상담"
       faqItems={homeFaq.map((f) => ({ question: f.q, answer: f.a }))}
     />
     <HeroSection />
@@ -545,12 +541,12 @@ const Home: React.FC = () => (
     <CTABand
       title={
         <>
-          어느 창구로 가야 할지
+          어느 쪽인지
           <br />
           아직 모르겠다면.
         </>
       }
-      body="지금 상황을 한 줄로 적어 주세요. 맞는 창구로 연결해 진행 순서를 안내합니다."
+      body="지금 상황을 한 줄로 적어 주세요. 확인할 것부터 차례로 안내합니다."
     />
   </>
 );

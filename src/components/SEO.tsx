@@ -20,7 +20,7 @@ interface SEOProps {
 // JSON-LD는 Helmet 바깥(형제 요소)으로 렌더링합니다.
 const SEO: React.FC<SEOProps> = ({ title, description, ogDescription, keywords, faqItems }) => {
   const defaultKeywords =
-    "공룡페이,상품권 매입,휴대폰 한도 상품권 구매,콘텐츠이용료 매입,이용 창구별 안내";
+    "공룡페이,휴대폰 한도 상품권 구매,정보,콘텐츠이용료 매입,정보이용료 매입";
   const finalKeywords = keywords ? `${keywords}, ${defaultKeywords}` : defaultKeywords;
   // canonical은 항상 끝 슬래시가 있는 정본 형태로 맞춥니다(사전렌더 HTML·sitemap과 동일).
   const pathname = typeof window !== "undefined" ? window.location.pathname : "/";
@@ -36,7 +36,7 @@ const SEO: React.FC<SEOProps> = ({ title, description, ogDescription, keywords, 
     logo: `${site.url}/gongryong-mascot.webp`,
     image: `${site.url}/gongryong-mascot.webp`,
     description:
-      "휴대폰 한도·콘텐츠이용료·상품권 세 가지 창구를 안내하는 사이트입니다.",
+      "휴대폰 한도 상품권 구매와 정보,콘텐츠이용료 매입을 안내하는 사이트입니다.",
     contactPoint: {
       "@type": "ContactPoint",
       telephone: site.phone,
