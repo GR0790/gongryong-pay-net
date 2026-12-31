@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type React from "react";
-import { Link } from "react-router-dom";
+import Link from "../components/AppLink";
 import SEO from "../components/SEO";
 import { CTABand, PageHero } from "../components/ui";
 import { blogPosts } from "../data/blogPosts";

@@ -1,5 +1,6 @@
 import type React from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import Link from "../components/AppLink";
 import SEO from "../components/SEO";
 import { ConsultButton } from "../components/ui";
 import { blogPosts } from "../data/blogPosts";

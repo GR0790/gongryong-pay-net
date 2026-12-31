@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "../components/AppLink";
 import SEO from "../components/SEO";
 import { ServiceIcon } from "../components/icons";
 import { Accordion, ArrowLink, CTABand, SectionHead } from "../components/ui";
@@ -9,85 +9,85 @@ import { site } from "../data/site";
 import { openConsult } from "../lib/consult";
 
 const heroValues = [
-  { value: "4", unit: "곳", label: "이용 창구", note: "상황에 맞는 한 곳" },
+  { value: "4", unit: "곳", label: "이용 창구", note: "수단마다 다른 창구" },
   { value: "24", unit: "시간", label: "상담 접수", note: "채널톡 1:1" },
-  { value: "1:1", unit: "", label: "담당자 확인", note: "조건을 먼저 안내" },
+  { value: "1:1", unit: "", label: "조건 확인", note: "확인한 뒤 안내" },
   { value: "0", unit: "원", label: "상담 비용", note: "진행 전까지 무료" },
 ];
 
 const steps = [
   {
     no: "01",
-    title: "상담 접수",
-    body: "하려는 일만 말하고 성함과 연락처를 남기면 됩니다. 상담창은 바로 열립니다.",
+    title: "상황 말하기",
+    body: "무엇을 하려는지 한 줄로 적고 성함과 연락처를 남겨 주세요. 상담창이 바로 열립니다.",
   },
   {
     no: "02",
-    title: "보유·결제 확인",
-    body: "가진 상품권인지, 결제해서 살 것인지에 따라 보는 항목이 달라집니다. 사진이나 링크로 알려주셔도 됩니다.",
+    title: "가진 것·결제 수단 확인",
+    body: "이미 가진 상품권을 정리하는 것인지, 결제해서 살 것인지에 따라 확인할 항목이 갈립니다. 사진이나 링크로 보여주셔도 됩니다.",
   },
   {
     no: "03",
-    title: "조건 안내",
-    body: "가능 여부와 순서, 필요한 조건을 먼저 말씀드립니다. 확인되지 않은 부분은 확정하지 않습니다.",
+    title: "조건 먼저 안내",
+    body: "가능한지, 어떤 순서로 진행하는지, 무엇이 필요한지 먼저 말씀드립니다. 확인되지 않은 부분은 확정해서 말하지 않습니다.",
   },
   {
     no: "04",
-    title: "동의 후 진행",
-    body: "안내드린 조건을 확인하고 동의하실 때만 다음 단계로 넘어갑니다.",
+    title: "동의한 뒤 진행",
+    body: "안내받은 조건을 확인하고 동의하셨을 때만 다음 단계로 넘어갑니다.",
   },
 ];
 
 const promises = [
   {
-    title: "확인되지 않은 건 진행하지 않습니다",
-    body: "출처가 확인되지 않는 상품권, 타인 명의의 결제, 부정 취득이 의심되는 거래는 상담 단계에서 멈춥니다.",
+    title: "출처가 확인되지 않으면 진행하지 않습니다",
+    body: "출처를 확인할 수 없는 상품권, 다른 사람 명의의 결제, 부정하게 취득한 것으로 의심되는 거래는 상담 단계에서 멈춥니다.",
   },
   {
-    title: "금액은 확인한 뒤에 말합니다",
-    body: "사이트에 수수료나 처리 시간을 적어두지 않습니다. 상품과 상태를 본 뒤 조건을 안내하고 동의를 받습니다.",
+    title: "금액과 조건은 확인한 뒤에 말씀드립니다",
+    body: "사이트에 수수료나 처리 시간을 미리 적어 두지 않습니다. 상품과 상태를 확인한 뒤 조건을 안내하고 동의를 받습니다.",
   },
   {
-    title: "필요한 정보만 묻습니다",
-    body: "이름과 연락처, 진행에 필요한 최소한의 정보만 확인합니다. 주민등록번호나 비밀번호는 묻지 않습니다.",
+    title: "꼭 필요한 정보만 여쭙습니다",
+    body: "성함과 연락처, 진행에 꼭 필요한 최소한의 정보만 확인합니다. 주민등록번호나 비밀번호는 묻지 않습니다.",
   },
 ];
 
 const moments = [
   {
-    title: "쓰지 않은 상품권이 남아 있을 때",
-    body: "발행사와 잔액, 남은 기간을 확인해 정리 순서를 안내합니다.",
+    title: "쓰지 않은 상품권이 남아 있다면",
+    body: "발행사와 잔액, 남은 사용 기간부터 확인하고 정리하는 순서를 안내합니다.",
   },
   {
-    title: "휴대폰 결제 한도를 확인하고 싶을 때",
-    body: "이번 달 사용액과 남은 한도를 확인하는 방법부터 알려드립니다.",
+    title: "휴대폰 결제 한도가 궁금하다면",
+    body: "이번 달에 얼마나 썼고 한도가 얼마나 남았는지 확인하는 방법부터 알려드립니다.",
   },
   {
-    title: "카드 할부를 검토하고 있을 때",
-    body: "개월 수와 수수료를 더한 총액을 먼저 계산해 드립니다.",
+    title: "카드 할부로 결제할지 고민 중이라면",
+    body: "할부 개월 수와 수수료를 더한 총액을 먼저 계산해 드립니다.",
   },
   {
-    title: "게임 재화를 결제하기 전에",
-    body: "스토어 계정과 환불 기준을 함께 확인합니다.",
+    title: "게임 재화를 결제하기 전이라면",
+    body: "스토어 계정 상태와 환불 기준을 함께 확인합니다.",
   },
 ];
 
 const homeFaq = [
   {
-    q: "상담은 무료인가요?",
-    a: "네, 상담과 조건 안내까지는 무료입니다. 어떤 수단으로 할지 정하지 못한 상태로 물어보셔도 됩니다.",
+    q: "상담 비용이 있나요?",
+    a: "아니요, 상담과 조건 안내까지는 비용이 들지 않습니다. 어떤 수단으로 할지 정하지 못한 상태에서 물어보셔도 괜찮습니다.",
   },
   {
-    q: "상담을 시작하려면 무엇이 필요한가요?",
-    a: "성함과 연락처만 있으면 시작됩니다. 하려는 일을 한 줄로 적어 주시면 맞는 창구로 이어 드립니다.",
+    q: "상담을 시작하려면 무엇을 준비해야 하나요?",
+    a: "성함과 연락처면 충분합니다. 하려는 일을 한 줄로 적어 주시면 맞는 창구로 연결해 드립니다.",
   },
   {
     q: "어떤 상품권을 확인할 수 있나요?",
-    a: "모바일 상품권과 기프트카드, 문화·도서 상품권을 주로 확인합니다. 발행사와 잔액에 따라 가능 범위가 갈립니다.",
+    a: "모바일 상품권과 기프트카드, 문화·도서 상품권을 주로 다룹니다. 발행사와 잔액, 남은 기간에 따라 가능한 범위가 달라집니다.",
   },
   {
-    q: "금액과 조건은 어디서 정하나요?",
-    a: "상황을 확인한 뒤에 말씀드립니다. 통신사·카드사·발행사 정책에 따라 달라지므로 사이트에 미리 적어두지 않습니다.",
+    q: "금액과 조건은 어떻게 정해지나요?",
+    a: "상황을 확인한 다음에 말씀드립니다. 통신사와 카드사, 발행사 정책에 따라 달라서 사이트에 미리 적어 두지 않습니다.",
   },
 ];
 
@@ -224,16 +224,16 @@ const HeroSection: React.FC = () => (
         </div>
 
         <h1 className="display-hero mt-7 break-keep text-ink">
-          휴대폰 소액결제 · 정보이용료,
+          휴대폰 소액결제·정보이용료·카드·상품권,
           <br />
           <span className="bg-gradient-to-r from-violet-deep via-violet to-violet-light bg-clip-text text-transparent">
-            남는 한도 바로 활용하세요.
+            수단별로 확인할 것부터 안내합니다.
           </span>
         </h1>
 
         <p className="lead mt-7 max-w-xl">
-          통신사 소액결제·정보이용료·신용카드 한도부터 미사용 상품권 매입까지 — 복잡한 절차 없이
-          채널톡 1:1 상담으로 한 번에 안내합니다.
+          상품권 매입, 휴대폰 소액결제, 신용카드 할부, 정보이용료 게임재화. 어느 쪽인지 알려주시면
+          그 창구에서 먼저 확인할 순서와 조건을 채널톡 1:1 상담으로 짚어 드립니다.
         </p>
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -317,14 +317,14 @@ const ServicesSection: React.FC = () => (
           eyebrow="Four desks"
           title={
             <>
-              네 개의 창구,
-              <br className="hidden md:block" /> 한 곳만 거치면 됩니다.
+              수단이 다르면,
+              <br className="hidden md:block" /> 확인하는 것도 다릅니다.
             </>
           }
-          lead="상품권 정리, 휴대폰 결제, 카드 결제, 게임 재화. 수단마다 확인할 것이 다르지만, 상담은 한 번만 시작하면 그 상황에 맞춰 이어집니다."
+          lead="남은 상품권, 휴대폰 결제 한도, 카드 할부, 게임 재화. 네 가지 경우를 한자리에 모았습니다. 어느 쪽인지 정하지 못한 상태로 물어보셔도 괜찮습니다."
         />
         <div className="hidden shrink-0 md:block">
-          <ArrowLink to="/how-to-use">전체 이용 절차 보기</ArrowLink>
+          <ArrowLink to="/how-to-use">이용 절차 한눈에 보기</ArrowLink>
         </div>
       </div>
 
@@ -387,14 +387,14 @@ const ProcessSection: React.FC = () => (
           eyebrow="How it works"
           title={
             <>
-              복잡하게 돌아가지 않습니다.
-              <br />네 단계로 정리됩니다.
+              접수부터 진행까지,
+              <br />네 단계면 충분합니다.
             </>
           }
-          lead="상황을 말하고, 확인하고, 조건을 듣고, 결정합니다. 각 단계에서 무엇을 보는지 적어 두었습니다."
+          lead="말하고, 확인하고, 조건을 듣고, 동의합니다. 단계마다 확인하는 항목을 적어 두었습니다."
         />
         <div className="mt-8 hidden lg:block">
-          <ArrowLink to="/how-to-use">단계별로 자세히 보기</ArrowLink>
+          <ArrowLink to="/how-to-use">이용 절차 자세히 보기</ArrowLink>
         </div>
       </div>
 
@@ -423,11 +423,11 @@ const PromiseSection: React.FC = () => (
         eyebrow="What we keep"
         title={
           <>
-            공룡페이가
-            <br className="hidden md:block" /> 지키는 세 가지.
+            공룡페이가 지키는
+            <br className="hidden md:block" /> 세 가지 기준.
           </>
         }
-        lead="빠른 안내보다 먼저 지키는 기준이 있습니다."
+        lead="안내가 빠른 것보다 먼저 지켜야 할 기준이 있습니다."
       />
       <div className="mt-14 grid gap-4 md:grid-cols-3">
         {promises.map((p, i) => (
@@ -460,12 +460,12 @@ const MomentsSection: React.FC = () => (
         eyebrow="For these moments"
         title={
           <>
-            이런 때
+            이런 상황이라면
             <br />
-            먼저 확인합니다.
+            먼저 확인하세요.
           </>
         }
-        lead="수단이 달라도 물어보는 방식은 같습니다. 지금 상황을 그대로 말씀해 주시면 맞는 창구로 안내합니다."
+        lead="수단은 달라도 시작은 같습니다. 지금 처한 상황을 그대로 말씀해 주시면 맞는 창구로 이어 드립니다."
       />
       <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
         {moments.map((m) => (
@@ -485,8 +485,8 @@ const JournalSection: React.FC = () => {
     <section className="border-b border-line bg-white">
       <div className="wrap py-20 md:py-28">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHead eyebrow="Journal" title={<>알아두면 덜 헤매는 이야기</>} />
-          <ArrowLink to="/blog">이야기 전체 보기</ArrowLink>
+          <SectionHead eyebrow="Journal" title={<>상담 전에 읽어 두면 좋은 이야기</>} />
+          <ArrowLink to="/blog">이야기 더 보기</ArrowLink>
         </div>
         <div className="mt-12 grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3">
           {latest.map((p) => (
@@ -515,10 +515,10 @@ const FAQTeaserSection: React.FC = () => (
         <SectionHead
           eyebrow="FAQ"
           title={<>자주 묻는 질문</>}
-          lead="상담 전에 미리 확인하면 더 빠릅니다."
+          lead="문의 전에 미리 확인해 두면 상담이 수월합니다."
         />
         <div className="mt-8">
-          <ArrowLink to="/faq">FAQ 전체 보기</ArrowLink>
+          <ArrowLink to="/faq">FAQ 더 보기</ArrowLink>
         </div>
       </div>
       <Accordion items={homeFaq.map((f) => ({ q: f.q, a: f.a }))} />
@@ -529,10 +529,10 @@ const FAQTeaserSection: React.FC = () => (
 const Home: React.FC = () => (
   <>
     <SEO
-      title="상품권·카드·게임재화, 수단별 1:1 맞춤 안내"
-      description="상품권을 정리하는 일부터 카드 할부, 휴대폰 결제, 게임 재화 구매까지. 수단이 다르면 확인할 것도 달라서, 상황에 맞는 한 곳으로 안내합니다. 네 개의 창구를 두고 상담 한 번으로 이어집니다."
-      ogDescription="네 가지 이용 수단을 한 곳에서, 상황에 맞는 순서로 안내합니다. 성함과 연락처만 남기면 채널톡 1:1 상담이 열립니다."
-      keywords="상품권 매입,신용카드 할부,휴대폰 소액결제,게임재화 구매,이용 수단별 안내"
+      title="휴대폰 소액결제·정보이용료·카드·상품권 창구 안내"
+      description="휴대폰 소액결제, 정보이용료, 신용카드 할부, 남은 상품권 정리까지. 네 가지 수단마다 먼저 확인할 항목이 다릅니다. 하려는 일을 한 줄로 남기면 맞는 창구에서 확인 순서와 조건을 차례로 안내합니다."
+      ogDescription="성함과 연락처만 남기면 채널톡 1:1 상담이 열립니다. 상품권·휴대폰 결제·카드·게임재화 중 어느 쪽인지 함께 짚어 드립니다."
+      keywords="공룡페이,휴대폰 소액결제 안내,정보이용료 결제,신용카드 할부 안내,상품권 잔액 확인,게임재화 구매,채널톡 1:1 상담"
       faqItems={homeFaq.map((f) => ({ question: f.q, answer: f.a }))}
     />
     <HeroSection />
@@ -545,12 +545,12 @@ const Home: React.FC = () => (
     <CTABand
       title={
         <>
-          어느 쪽으로 할지
+          어느 창구로 가야 할지
           <br />
           아직 모르겠다면.
         </>
       }
-      body="상황을 한 줄로 적어 주세요. 맞는 창구로 연결해 순서를 안내합니다."
+      body="지금 상황을 한 줄로 적어 주세요. 맞는 창구로 연결해 진행 순서를 안내합니다."
     />
   </>
 );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type React from "react";
-import { Link } from "react-router-dom";
+import Link from "./AppLink";
 import { site } from "../data/site";
 import { openConsult } from "../lib/consult";
 

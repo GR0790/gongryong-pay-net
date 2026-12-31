@@ -1,6 +1,7 @@
 import type React from "react";
 import { Helmet } from "react-helmet-async";
 import { site } from "../data/site";
+import { withTrailingSlash } from "./AppLink";
 
 interface FAQItem {
   question: string;
@@ -21,7 +22,9 @@ const SEO: React.FC<SEOProps> = ({ title, description, ogDescription, keywords, 
   const defaultKeywords =
     "공룡페이,상품권 매입,신용카드 할부,휴대폰 소액결제,게임재화 구매,이용 수단별 안내";
   const finalKeywords = keywords ? `${keywords}, ${defaultKeywords}` : defaultKeywords;
-  const canonicalUrl = `${site.url}${typeof window !== "undefined" ? window.location.pathname : "/"}`;
+  // canonical은 항상 끝 슬래시가 있는 정본 형태로 맞춥니다(사전렌더 HTML·sitemap과 동일).
+  const pathname = typeof window !== "undefined" ? window.location.pathname : "/";
+  const canonicalUrl = `${site.url}${pathname === "/" ? "/" : withTrailingSlash(pathname)}`;
   const fullTitle = `${title} | ${site.name}`;
 
   const organizationSchema = {
@@ -33,7 +36,7 @@ const SEO: React.FC<SEOProps> = ({ title, description, ogDescription, keywords, 
     logo: `${site.url}/gongryong-mascot.webp`,
     image: `${site.url}/gongryong-mascot.webp`,
     description:
-      "상품권·휴대폰·카드·게임 재화 네 가지 이용 수단을 상황에 맞춰 안내하는 사이트입니다.",
+      "휴대폰 결제·정보이용료·신용카드·상품권 네 가지 수단을 창구별로 안내하는 사이트입니다.",
     contactPoint: {
       "@type": "ContactPoint",
       telephone: site.phone,

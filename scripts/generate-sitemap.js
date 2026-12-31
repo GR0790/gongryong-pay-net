@@ -11,6 +11,8 @@ const BASE_URL = 'https://xn--ob0b39t2wlgzl.net';
 // 정적 페이지의 내용을 실제로 고쳤을 때만 이 날짜를 갱신합니다.
 // (빌드할 때마다 오늘 날짜가 들어가면 검색엔진이 lastmod를 신뢰하지 않습니다.)
 const CONTENT_UPDATED = '2026-11-18';
+// 홈 페이지는 2026-12-31 문구를 개편(공룡페이.com 홈과의 중복 해소)했으므로 lastmod를 따로 둡니다.
+const HOME_UPDATED = '2026-12-31';
 
 // 블로그 외 고정 페이지 목록
 const STATIC_PAGES = [
@@ -49,7 +51,7 @@ const withSlash = (page) => (page === '/' ? '/' : page.replace(/\/+$/, '') + '/'
 const urls = [
   ...STATIC_PAGES.map((page) => ({
     loc: BASE_URL + withSlash(page),
-    lastmod: CONTENT_UPDATED,
+    lastmod: page === '/' ? HOME_UPDATED : CONTENT_UPDATED,
     changefreq: page === '/' ? 'weekly' : 'monthly',
     priority: page === '/' ? '1.0' : '0.8',
   })),

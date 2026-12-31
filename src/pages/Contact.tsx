@@ -1,5 +1,5 @@
 import type React from "react";
-import { Link } from "react-router-dom";
+import Link from "../components/AppLink";
 import SEO from "../components/SEO";
 import { ArrowLink, CTABand, ChatGlyph, ConsultButton, PageHero, SectionHead } from "../components/ui";
 import { site } from "../data/site";
